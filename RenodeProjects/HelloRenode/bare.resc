@@ -1,0 +1,18 @@
+using sysbus
+
+# Создаём машину и CPU Cortex-A9
+mach create BareMetalA9
+cpu CortexA9 cpu0
+machine LoadCPU cpu0
+
+# Создаём RAM
+sysbus CreateRAM 0x10000000 0x10000  # 64 KB по адресу 0x10000000
+
+# Создаём UART, привязанный к stdout
+sysbus CreateUART 0x10000000
+sysbus UART0 RedirectToTerminal
+
+# Загружаем ELF
+sysbus LoadELF @"C:/RenodeProjects/HelloRenode/hello.elf"
+
+start
